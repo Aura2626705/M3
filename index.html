@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AURA Mathematics – ද්විපද ප්‍රකාශන</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+
+<!-- MathJax -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] },
+  startup: { typeset: true }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+/* ─── RESET & BASE ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue-900: #0a1628;
+  --blue-800: #0d2040;
+  --blue-700: #103561;
+  --blue-600: #1a4a8a;
+  --blue-500: #1e5fbb;
+  --blue-400: #2d7de0;
+  --blue-300: #5a9ff0;
+  --blue-200: #a8ccf8;
+  --blue-100: #ddeeff;
+  --blue-50:  #f0f7ff;
+  --white:    #ffffff;
+  --gray-50:  #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-700: #334155;
+  --gray-900: #0f172a;
+  --accent:   #2d7de0;
+  --accent2:  #0ea5e9;
+  --gold:     #f0b429;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow:    0 4px 16px rgba(13,32,64,.08), 0 1px 3px rgba(13,32,64,.06);
+  --shadow-lg: 0 12px 40px rgba(13,32,64,.13), 0 4px 8px rgba(13,32,64,.07);
+  --radius:    16px;
+  --radius-sm: 10px;
+  --font-si:   'Noto Sans Sinhala', sans-serif;
+  --font-en:   'Space Grotesk', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-si);
+  background: var(--gray-50);
+  color: var(--gray-900);
+  line-height: 1.8;
+  min-height: 100vh;
+}
+
+/* ─── STICKY HEADER ─────────────────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--blue-100);
+  box-shadow: 0 2px 16px rgba(13,32,64,.07);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-400));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(30,95,187,.35);
+}
+
+.logo-mark svg { width: 20px; height: 20px; fill: white; }
+
+.logo-text {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: .04em;
+  color: var(--blue-800);
+}
+
+.logo-text span {
+  color: var(--blue-400);
+}
+
+.header-badge {
+  font-family: var(--font-en);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--blue-500);
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* ─── HERO ───────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(155deg, var(--blue-900) 0%, var(--blue-700) 55%, var(--blue-500) 100%);
+  color: white;
+  padding: 72px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 30%, rgba(45,125,224,.25) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(14,165,233,.15) 0%, transparent 60%);
+}
+
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  opacity: .07;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-en);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blue-200);
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 28px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue-300);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:.5; transform:scale(1.4); }
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--blue-300);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,.72);
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.chip {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.18);
+  color: rgba(255,255,255,.88);
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 500;
+  backdrop-filter: blur(4px);
+}
+
+/* ─── MAIN CONTENT ───────────────────────────────────── */
+.main-content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+
+/* ─── SECTION TITLE ──────────────────────────────────── */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  margin-top: 56px;
+}
+
+.section-label:first-child { margin-top: 0; }
+
+.section-number {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-400));
+  color: white;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(30,95,187,.3);
+}
+
+.section-title-text h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--blue-800);
+  line-height: 1.3;
+}
+
+.section-title-text p {
+  font-size: .88rem;
+  color: var(--gray-500);
+  margin-top: 2px;
+}
+
+/* ─── CARDS ──────────────────────────────────────────── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 3px solid var(--blue-400);
+  padding: 32px;
+  margin-bottom: 20px;
+  transition: box-shadow .25s ease, transform .2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--blue-700);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title .icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--blue-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ─── MATH BLOCKS ────────────────────────────────────── */
+.math-block {
+  background: linear-gradient(135deg, var(--blue-50), #f0f7ff);
+  border: 1px solid var(--blue-200);
+  border-left: 4px solid var(--blue-400);
+  border-radius: var(--radius-sm);
+  padding: 20px 24px;
+  margin: 20px 0;
+  overflow-x: auto;
+  font-size: 1.05rem;
+}
+
+.formula-name {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--blue-500);
+  margin-bottom: 10px;
+  font-family: var(--font-en);
+}
+
+/* ─── DIAGRAM ────────────────────────────────────────── */
+.diagram-wrap {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  margin: 24px 0;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.diagram-wrap svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ─── IDENTITY CARDS ─────────────────────────────────── */
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.identity-item {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+}
+
+.identity-item .iname {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--blue-400);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  font-family: var(--font-en);
+  margin-bottom: 8px;
+}
+
+/* ─── STEPS ──────────────────────────────────────────── */
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.step-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--blue-500);
+  color: white;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: .78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.step-body { flex: 1; }
+
+/* ─── QUESTION CARDS ─────────────────────────────────── */
+.q-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 3px solid var(--blue-300);
+  padding: 26px 28px 22px;
+  margin-bottom: 18px;
+  transition: box-shadow .25s ease;
+}
+
+.q-card:hover { box-shadow: var(--shadow-lg); }
+
+.q-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.q-num {
+  font-family: var(--font-en);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-400));
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.q-difficulty {
+  font-family: var(--font-en);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.diff-easy   { background:#dcfce7; color:#16a34a; }
+.diff-medium { background:#fef9c3; color:#a16207; }
+.diff-hard   { background:#fee2e2; color:#dc2626; }
+.diff-adv    { background:#ede9fe; color:#7c3aed; }
+
+.q-text {
+  font-size: .98rem;
+  color: var(--gray-700);
+  line-height: 1.9;
+}
+
+.toggle-solution {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue-50);
+  color: var(--blue-600);
+  border: 1.5px solid var(--blue-200);
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-family: var(--font-si);
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.toggle-solution:hover {
+  background: var(--blue-500);
+  color: white;
+  border-color: var(--blue-500);
+  box-shadow: 0 4px 12px rgba(30,95,187,.25);
+}
+
+.toggle-solution.open {
+  background: var(--blue-500);
+  color: white;
+  border-color: var(--blue-500);
+}
+
+/* ─── SOLUTION PANEL ─────────────────────────────────── */
+.solution-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .45s cubic-bezier(.4,0,.2,1);
+}
+
+.solution-panel.expanded {
+  max-height: 9000px;
+}
+
+.solution-panel-inner {
+  margin-top: 18px;
+  border-top: 1.5px dashed var(--blue-200);
+  padding-top: 20px;
+}
+
+.sol-label {
+  font-family: var(--font-en);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--blue-400);
+  margin-bottom: 14px;
+}
+
+.sol-step {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  font-size: .93rem;
+}
+
+.sol-step .step-tag {
+  font-family: var(--font-en);
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--blue-400);
+  margin-bottom: 6px;
+}
+
+.sol-final {
+  background: linear-gradient(135deg, var(--blue-50), #e8f4ff);
+  border: 1.5px solid var(--blue-300);
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-top: 14px;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--blue-700);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sol-final::before {
+  content: '✓';
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--blue-500);
+  color: white;
+  font-size: .78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─── THEORY TEXT ────────────────────────────────────── */
+.theory-text {
+  color: var(--gray-700);
+  font-size: .97rem;
+  line-height: 2;
+}
+
+.theory-text p { margin-bottom: 14px; }
+
+.highlight-box {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin: 16px 0;
+  font-size: .93rem;
+  color: var(--blue-800);
+}
+
+/* ─── DIVIDER ────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue-200), transparent);
+  margin: 48px 0;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+.site-footer {
+  background: var(--blue-900);
+  color: rgba(255,255,255,.5);
+  text-align: center;
+  padding: 32px 24px;
+  font-size: .82rem;
+  font-family: var(--font-en);
+  letter-spacing: .03em;
+}
+
+.site-footer strong { color: rgba(255,255,255,.8); }
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 640px) {
+  .card, .q-card { padding: 20px 16px 18px; }
+  .hero { padding: 52px 16px 60px; }
+  .main-content { padding: 32px 14px 60px; }
+  .math-block { padding: 14px 16px; }
+  .identity-grid { grid-template-columns: 1fr; }
+  .header-badge { display: none; }
+}
+
+/* ─── SCROLL ANIMATIONS ──────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card, .q-card {
+  animation: fadeUp .5s ease both;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="logo-text">AURA <span>Mathematics</span></span>
+    </a>
+    <span class="header-badge">Grade 10 · O/L</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">10 ශ්‍රේණිය &nbsp;·&nbsp; වීජ ගණිතය</div>
+    <h1>ද්විපද <em>ප්‍රකාශන</em></h1>
+    <p class="hero-sub">ගුණ කිරීමේ සූත්‍ර, සම්පූර්ණ වර්ග හා වර්ග අන්තරය ගැන පියවරෙන් පියවර ඉගෙන ගනිමු.</p>
+    <div class="hero-chips">
+      <span class="chip">$(x+a)(x+b)$ ව්‍යාප්තිය</span>
+      <span class="chip">සම්පූර්ණ වර්ග</span>
+      <span class="chip">වර්ග අන්තරය</span>
+      <span class="chip">ප්‍රශ්න 20ක්</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════════════ -->
+<main class="main-content">
+
+  <!-- ── PART 1 LABEL ─────────────────────────────── -->
+  <div class="section-label">
+    <div class="section-number">1</div>
+    <div class="section-title-text">
+      <h2>න්‍යාය කොටස</h2>
+      <p>ද්විපද ප්‍රකාශන – සූත්‍ර හා ආකෘති</p>
+    </div>
+  </div>
+
+  <!-- ── INTRO CARD ─────────────────────────────────── -->
+  <div class="card">
+    <div class="card-title"><div class="icon">📖</div>ද්විපද ප්‍රකාශනය යනු කුමක්ද?</div>
+    <div class="theory-text">
+      <p>ද්විපද ප්‍රකාශනය (Binomial Expression) යනු <strong>පද දෙකකින්</strong> සමන්විත වූ වීජීය ප්‍රකාශනයකි.</p>
+      <p>උදාහරණ ලෙස: $(x + 3)$, $(2x - 5)$, $(a + b)$ ආදිය ද්විපද ප්‍රකාශන වේ.</p>
+      <div class="highlight-box">
+        ද්විපද ප්‍රකාශන දෙකක් ගුණ කිරීමේදී, <strong>FOIL</strong> ක්‍රමය (First, Outer, Inner, Last) හෝ ක්ෂේත්‍රඵල ආකෘතිය භාවිත කළ හැකිය.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GENERAL EXPANSION CARD ─────────────────────── -->
+  <div class="card">
+    <div class="card-title"><div class="icon">✏️</div>සාමාන්‍ය ව්‍යාප්තිය – $(x+a)(x+b)$</div>
+    <div class="theory-text">
+      <p>ද්විපද ප්‍රකාශන දෙකක ගුණිතය ව්‍යාප්ත කිරීමේ මූලික සූත්‍රය:</p>
+    </div>
+    <div class="math-block">
+      <div class="formula-name">General Expansion</div>
+      $$(x + a)(x + b) = x^2 + (a+b)x + ab$$
+    </div>
+    <div class="theory-text">
+      <p>මෙහිදී:</p>
+    </div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">$x \times x = x^2$ — <strong>First</strong> පද දෙකෙහි ප්‍රථම පද ගුණ කරන්නේය.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">$x \times b + a \times x = (a+b)x$ — <strong>Outer & Inner</strong> — හරස් ගුණ කිරීම.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">$a \times b = ab$ — <strong>Last</strong> — දෙවන පද ගුණ කරන්නේය.</div>
+    </div>
+
+    <!-- AREA MODEL SVG -->
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" width="480" height="320">
+        <defs>
+          <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#dbeafe"/>
+            <stop offset="100%" stop-color="#bfdbfe"/>
+          </linearGradient>
+          <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="100%" stop-color="#bae6fd"/>
+          </linearGradient>
+          <linearGradient id="gGray" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f1f5f9"/>
+            <stop offset="100%" stop-color="#e2e8f0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Title -->
+        <text x="240" y="22" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700"
+              fill="#1a4a8a" text-anchor="middle" letter-spacing="1">ක්ෂේත්‍රඵල ආකෘතිය (Area Model)</text>
+
+        <!-- Column headers -->
+        <text x="183" y="50" font-family="Space Grotesk" font-size="15" font-weight="700" fill="#1e5fbb" text-anchor="middle">x</text>
+        <text x="360" y="50" font-family="Space Grotesk" font-size="15" font-weight="700" fill="#1e5fbb" text-anchor="middle">a</text>
+
+        <!-- Row headers -->
+        <text x="55"  y="135" font-family="Space Grotesk" font-size="15" font-weight="700" fill="#1e5fbb" text-anchor="middle">x</text>
+        <text x="55"  y="250" font-family="Space Grotesk" font-size="15" font-weight="700" fill="#1e5fbb" text-anchor="middle">b</text>
+
+        <!-- Grid outline -->
+        <rect x="80" y="60" width="360" height="240" rx="4" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+
+        <!-- Q1: x² -->
+        <rect x="80"  y="60"  width="220" height="140" fill="url(#gBlue)" rx="2"/>
+        <text x="190" y="125" font-family="Space Grotesk" font-size="20" font-weight="700" fill="#1e5fbb" text-anchor="middle">x²</text>
+
+        <!-- Q2: ax -->
+        <rect x="300" y="60"  width="140" height="140" fill="url(#gTeal)" rx="2"/>
+        <text x="370" y="125" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#0369a1" text-anchor="middle">ax</text>
+
+        <!-- Q3: bx -->
+        <rect x="80"  y="200" width="220" height="100" fill="url(#gTeal)" rx="2"/>
+        <text x="190" y="255" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#0369a1" text-anchor="middle">bx</text>
+
+        <!-- Q4: ab -->
+        <rect x="300" y="200" width="140" height="100" fill="url(#gGray)" rx="2"/>
+        <text x="370" y="255" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#475569" text-anchor="middle">ab</text>
+
+        <!-- Grid lines -->
+        <line x1="300" y1="60"  x2="300" y2="300" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <line x1="80"  y1="200" x2="440" y2="200" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+        <!-- Formula at bottom -->
+        <rect x="60" y="308" width="360" height="10" fill="none"/>
+        <text x="240" y="317" font-family="Space Grotesk" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">
+          x² + ax + bx + ab = x² + (a+b)x + ab
+        </text>
+      </svg>
+    </div>
+
+    <div class="math-block">
+      <div class="formula-name">නිදසුන</div>
+      $$(x+3)(x+5) = x^2 + (3+5)x + (3 \times 5) = x^2 + 8x + 15$$
+    </div>
+  </div>
+
+  <!-- ── PERFECT SQUARE CARD ────────────────────────── -->
+  <div class="card">
+    <div class="card-title"><div class="icon">🔷</div>සම්පූර්ණ වර්ග සූත්‍ර (Perfect Square Identities)</div>
+    <div class="theory-text">
+      <p>ද්විපද ප්‍රකාශනයක් එය ම ගුණ කිරීමෙන් ලැබෙන සූත්‍ර:</p>
+    </div>
+    <div class="identity-grid">
+      <div class="identity-item">
+        <div class="iname">✚ ධන සම්පූර්ණ වර්ගය</div>
+        <div class="math-block" style="margin:0;">$$(a + b)^2 = a^2 + 2ab + b^2$$</div>
+      </div>
+      <div class="identity-item">
+        <div class="iname">✖ ඍණ සම්පූර්ණ වර්ගය</div>
+        <div class="math-block" style="margin:0;">$$(a - b)^2 = a^2 - 2ab + b^2$$</div>
+      </div>
+    </div>
+    <div class="theory-text" style="margin-top:18px;">
+      <p>මේ සූත්‍ර ව්‍යාප්ත කිරීම මඟින් ලද ගත හැකිය:</p>
+    </div>
+    <div class="math-block">
+      <div class="formula-name">ව්‍යාප්ත කිරීම</div>
+      $$(a+b)^2 = (a+b)(a+b) = a^2 + ab + ab + b^2 = a^2 + 2ab + b^2$$
+    </div>
+    <div class="math-block">
+      <div class="formula-name">නිදසුන</div>
+      $$(x+4)^2 = x^2 + 2(x)(4) + 4^2 = x^2 + 8x + 16$$
+    </div>
+  </div>
+
+  <!-- ── DIFFERENCE OF SQUARES CARD ─────────────────── -->
+  <div class="card">
+    <div class="card-title"><div class="icon">⬜</div>වර්ග අන්තරය (Difference of Squares)</div>
+    <div class="theory-text">
+      <p>ධන හා ඍණ ද්විපද ප්‍රකාශන ගුණ කිරීමෙන් <strong>වර්ග දෙකක අන්තරය</strong> ලැබේ:</p>
+    </div>
+    <div class="math-block">
+      <div class="formula-name">Difference of Squares</div>
+      $$(a + b)(a - b) = a^2 - b^2$$
+    </div>
+    <div class="theory-text">
+      <p>මෙහිදී මධ්‍යම පද ශූන්‍ය වී cancel වේ:</p>
+    </div>
+    <div class="math-block">
+      <div class="formula-name">ව්‍යාප්ත කිරීම</div>
+      $$(a+b)(a-b) = a^2 - ab + ab - b^2 = a^2 - b^2$$
+    </div>
+    <div class="math-block">
+      <div class="formula-name">නිදසුන</div>
+      $$(x+7)(x-7) = x^2 - 49$$
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── PART 2 LABEL ─────────────────────────────── -->
+  <div class="section-label">
+    <div class="section-number">2</div>
+    <div class="section-title-text">
+      <h2>අභ්‍යාස ප්‍රශ්න 20</h2>
+      <p>මූලික සිට දියුණු දක්වා – විසඳුම් සමඟ</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       Q1-5 : BASIC
+  ════════════════════════════════════════════════ -->
+
+  <!-- Q1 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 01</span>
+      <div class="q-text" style="flex:1;">$(x + 2)(x + 3)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-easy">මූලික</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q1', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q1">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – Step by Step</div>
+        <div class="sol-step">
+          <div class="step-tag">සූත්‍රය</div>
+          $(x+a)(x+b) = x^2 + (a+b)x + ab$ &nbsp;— මෙහි $a=2, \; b=3$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">1 වන පියවර – $x^2$ පදය</div>
+          $$x \times x = x^2$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">2 වන පියවර – $x$ පදය (හරස් ගුණ)</div>
+          $$x \times 3 + 2 \times x = 3x + 2x = 5x$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">3 වන පියවර – නියත පදය</div>
+          $$2 \times 3 = 6$$
+        </div>
+        <div class="sol-final">$$\therefore (x+2)(x+3) = x^2 + 5x + 6$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 02</span>
+      <div class="q-text" style="flex:1;">$(x + 1)(x + 7)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-easy">මූලික</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q2', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q2">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution</div>
+        <div class="sol-step">
+          <div class="step-tag">$a=1, \; b=7$</div>
+          $$x^2 + (1+7)x + (1 \times 7)$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$x^2 + 8x + 7$$
+        </div>
+        <div class="sol-final">$$\therefore (x+1)(x+7) = x^2 + 8x + 7$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 03</span>
+      <div class="q-text" style="flex:1;">$(x + 4)(x + 5)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-easy">මූලික</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q3', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q3">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution</div>
+        <div class="sol-step">
+          <div class="step-tag">$a=4, \; b=5$</div>
+          $$x^2 + (4+5)x + (4 \times 5)$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$x^2 + 9x + 20$$
+        </div>
+        <div class="sol-final">$$\therefore (x+4)(x+5) = x^2 + 9x + 20$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 04</span>
+      <div class="q-text" style="flex:1;">$(x + 6)(x + 2)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-easy">මූලික</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q4', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q4">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution</div>
+        <div class="sol-step">
+          <div class="step-tag">$a=6, \; b=2$</div>
+          $$x^2 + (6+2)x + (6 \times 2)$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$x^2 + 8x + 12$$
+        </div>
+        <div class="sol-final">$$\therefore (x+6)(x+2) = x^2 + 8x + 12$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 05</span>
+      <div class="q-text" style="flex:1;">$(x + 10)(x + 3)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-easy">මූලික</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q5', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q5">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution</div>
+        <div class="sol-step">
+          <div class="step-tag">$a=10, \; b=3$</div>
+          $$x^2 + (10+3)x + (10 \times 3)$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$x^2 + 13x + 30$$
+        </div>
+        <div class="sol-final">$$\therefore (x+10)(x+3) = x^2 + 13x + 30$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       Q6-10 : NEGATIVES
+  ════════════════════════════════════════════════ -->
+
+  <!-- Q6 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 06</span>
+      <div class="q-text" style="flex:1;">$(x - 3)(x - 5)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-medium">ඍණ පද</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q6', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q6">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution</div>
+        <div class="sol-step">
+          <div class="step-tag">$a = -3, \; b = -5$</div>
+          $$x^2 + (-3 + -5)x + (-3)(-5)$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම – ඍණ × ඍණ = ධන</div>
+          $$x^2 + (-8)x + 15 = x^2 - 8x + 15$$
+        </div>
+        <div class="sol-final">$$\therefore (x-3)(x-5) = x^2 - 8x + 15$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 07</span>
+      <div class="q-text" style="flex:1;">$(x + 4)(x - 2)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-medium">ඍණ පද</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q7', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q7">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution</div>
+        <div class="sol-step">
+          <div class="step-tag">$a = +4, \; b = -2$</div>
+          $$x^2 + (4 + (-2))x + (4)(-2)$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$x^2 + 2x - 8$$
+        </div>
+        <div class="sol-final">$$\therefore (x+4)(x-2) = x^2 + 2x - 8$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 08</span>
+      <div class="q-text" style="flex:1;">$(x - 6)(x + 1)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-medium">ඍණ පද</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q8', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q8">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution</div>
+        <div class="sol-step">
+          <div class="step-tag">$a = -6, \; b = +1$</div>
+          $$x^2 + (-6 + 1)x + (-6)(1)$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$x^2 - 5x - 6$$
+        </div>
+        <div class="sol-final">$$\therefore (x-6)(x+1) = x^2 - 5x - 6$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 09</span>
+      <div class="q-text" style="flex:1;">$(x - 7)(x - 2)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-medium">ඍණ පද</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q9', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q9">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution</div>
+        <div class="sol-step">
+          <div class="step-tag">$a=-7, \; b=-2$</div>
+          $$x^2 + (-7 + -2)x + (-7)(-2)$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$x^2 - 9x + 14$$
+        </div>
+        <div class="sol-final">$$\therefore (x-7)(x-2) = x^2 - 9x + 14$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 10</span>
+      <div class="q-text" style="flex:1;">$(x + 5)(x - 5)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-medium">ඍණ පද</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q10', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q10">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – වර්ග අන්තරය හඳුනාගන්නේ!</div>
+        <div class="sol-step">
+          <div class="step-tag">$(a+b)(a-b) = a^2 - b^2$ සූත්‍රය භාවිතා කරන්න</div>
+          $$a = x, \quad b = 5$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සූත්‍රය යෙදීම</div>
+          $$(x)^2 - (5)^2 = x^2 - 25$$
+        </div>
+        <div class="sol-final">$$\therefore (x+5)(x-5) = x^2 - 25$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       Q11-15 : IDENTITIES
+  ════════════════════════════════════════════════ -->
+
+  <!-- Q11 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 11</span>
+      <div class="q-text" style="flex:1;">$(x + 6)^2$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-hard">හඳුනාගැනීම</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q11', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q11">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – $(a+b)^2$ සූත්‍රය</div>
+        <div class="sol-step">
+          <div class="step-tag">සූත්‍රය: $(a+b)^2 = a^2 + 2ab + b^2$</div>
+          $$a = x, \quad b = 6$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සූත්‍රය යෙදීම</div>
+          $$(x)^2 + 2(x)(6) + (6)^2$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$x^2 + 12x + 36$$
+        </div>
+        <div class="sol-final">$$\therefore (x+6)^2 = x^2 + 12x + 36$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 12</span>
+      <div class="q-text" style="flex:1;">$(x - 4)^2$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-hard">හඳුනාගැනීම</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q12', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q12">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – $(a-b)^2$ සූත්‍රය</div>
+        <div class="sol-step">
+          <div class="step-tag">සූත්‍රය: $(a-b)^2 = a^2 - 2ab + b^2$</div>
+          $$a = x, \quad b = 4$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සූත්‍රය යෙදීම</div>
+          $$(x)^2 - 2(x)(4) + (4)^2$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$x^2 - 8x + 16$$
+        </div>
+        <div class="sol-final">$$\therefore (x-4)^2 = x^2 - 8x + 16$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 13</span>
+      <div class="q-text" style="flex:1;">$(3x + 2)(3x - 2)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-hard">හඳුනාගැනීම</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q13', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q13">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – $(a+b)(a-b)$ වර්ග අන්තරය</div>
+        <div class="sol-step">
+          <div class="step-tag">$a = 3x, \quad b = 2$</div>
+          $$(3x)^2 - (2)^2$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$9x^2 - 4$$
+        </div>
+        <div class="sol-final">$$\therefore (3x+2)(3x-2) = 9x^2 - 4$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 14</span>
+      <div class="q-text" style="flex:1;">$(2x + 5)^2$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-hard">හඳුනාගැනීම</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q14', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q14">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – $(a+b)^2$ සූත්‍රය</div>
+        <div class="sol-step">
+          <div class="step-tag">$a = 2x, \quad b = 5$</div>
+          $$(2x)^2 + 2(2x)(5) + (5)^2$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$4x^2 + 20x + 25$$
+        </div>
+        <div class="sol-final">$$\therefore (2x+5)^2 = 4x^2 + 20x + 25$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 15</span>
+      <div class="q-text" style="flex:1;">$(4x - 3)^2$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-hard">හඳුනාගැනීම</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q15', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q15">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – $(a-b)^2$ සූත්‍රය</div>
+        <div class="sol-step">
+          <div class="step-tag">$a = 4x, \quad b = 3$</div>
+          $$(4x)^2 - 2(4x)(3) + (3)^2$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">සරල කිරීම</div>
+          $$16x^2 - 24x + 9$$
+        </div>
+        <div class="sol-final">$$\therefore (4x-3)^2 = 16x^2 - 24x + 9$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       Q16-20 : ADVANCED / COMBINED
+  ════════════════════════════════════════════════ -->
+
+  <!-- Q16 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 16</span>
+      <div class="q-text" style="flex:1;">$(x + 3)^2 - (x - 3)^2$ සරල කරන්න.</div>
+      <span class="q-difficulty diff-adv">දියුණු</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q16', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q16">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – සම්පූර්ණ වර්ග දෙකක් ඡේදනය</div>
+        <div class="sol-step">
+          <div class="step-tag">$(x+3)^2$ ව්‍යාප්ත කිරීම</div>
+          $$x^2 + 6x + 9$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">$(x-3)^2$ ව්‍යාප්ත කිරීම</div>
+          $$x^2 - 6x + 9$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">ඡේදනය (subtraction)</div>
+          $$(x^2 + 6x + 9) - (x^2 - 6x + 9)$$
+          $$= x^2 + 6x + 9 - x^2 + 6x - 9$$
+          $$= 12x$$
+        </div>
+        <div class="sol-final">$$\therefore (x+3)^2 - (x-3)^2 = 12x$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 17</span>
+      <div class="q-text" style="flex:1;">$(2x + 3)(2x - 3) + (x + 1)^2$ සරල කරන්න.</div>
+      <span class="q-difficulty diff-adv">දියුණු</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q17', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q17">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – සූත්‍ර දෙකම භාවිතා කිරීම</div>
+        <div class="sol-step">
+          <div class="step-tag">$(2x+3)(2x-3)$ – වර්ග අන්තරය</div>
+          $$(2x)^2 - 3^2 = 4x^2 - 9$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">$(x+1)^2$ – සම්පූර්ණ වර්ගය</div>
+          $$x^2 + 2x + 1$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">එකතු කිරීම</div>
+          $$(4x^2 - 9) + (x^2 + 2x + 1)$$
+          $$= 5x^2 + 2x - 8$$
+        </div>
+        <div class="sol-final">$$\therefore (2x+3)(2x-3) + (x+1)^2 = 5x^2 + 2x - 8$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 18</span>
+      <div class="q-text" style="flex:1;">$(x + y)^2 + (x - y)^2$ සරල කරන්න.</div>
+      <span class="q-difficulty diff-adv">දියුණු</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q18', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q18">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – ද්විචරාශ්‍රික ප්‍රකාශන</div>
+        <div class="sol-step">
+          <div class="step-tag">$(x+y)^2$ ව්‍යාප්ත කිරීම</div>
+          $$x^2 + 2xy + y^2$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">$(x-y)^2$ ව්‍යාප්ත කිරීම</div>
+          $$x^2 - 2xy + y^2$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">එකතු කිරීම – $2xy$ cancel!</div>
+          $$(x^2 + 2xy + y^2) + (x^2 - 2xy + y^2)$$
+          $$= 2x^2 + 2y^2$$
+        </div>
+        <div class="sol-final">$$\therefore (x+y)^2 + (x-y)^2 = 2x^2 + 2y^2$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 19</span>
+      <div class="q-text" style="flex:1;">$(x+2)(x-2)(x^2+4)$ ව්‍යාප්ත කරන්න.</div>
+      <span class="q-difficulty diff-adv">දියුණු</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q19', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q19">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – වර්ග අන්තරය දෙවරක්</div>
+        <div class="sol-step">
+          <div class="step-tag">1 වන පියවර – $(x+2)(x-2)$ ගනිමු</div>
+          $$(x)^2 - (2)^2 = x^2 - 4$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">2 වන පියවර – $(x^2-4)(x^2+4)$ ගනිමු</div>
+          $$(x^2)^2 - (4)^2 = x^4 - 16$$
+        </div>
+        <div class="sol-final">$$\therefore (x+2)(x-2)(x^2+4) = x^4 - 16$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q 20</span>
+      <div class="q-text" style="flex:1;">
+        $x + \dfrac{1}{x} = 5$ නම්, $x^2 + \dfrac{1}{x^2}$ හා $x^2 - \dfrac{1}{x^2}$ ගණනය කරන්න. <br/>
+        ($x > \dfrac{1}{x}$ ලෙස ගන්න.)
+      </div>
+      <span class="q-difficulty diff-adv">දියුණු</span>
+    </div>
+    <button class="toggle-solution" onclick="toggleSol('bin_q20', this)">▸ &nbsp;විසඳුම බලන්න</button>
+    <div class="solution-panel" id="bin_q20">
+      <div class="solution-panel-inner">
+        <div class="sol-label">Solution – සූත්‍ර ව්‍යවහාරය</div>
+        <div class="sol-step">
+          <div class="step-tag">1 වන කොටස – $x^2 + \frac{1}{x^2}$ සොයමු</div>
+          දෙපස්ම වර්ග කිරීම – $(a+b)^2 = a^2 + 2ab + b^2$ සූත්‍රය:
+          $$\left(x + \frac{1}{x}\right)^2 = x^2 + 2 \cdot x \cdot \frac{1}{x} + \frac{1}{x^2} = x^2 + 2 + \frac{1}{x^2}$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">$5^2$ ආදේශ කිරීම</div>
+          $$25 = x^2 + 2 + \frac{1}{x^2}$$
+          $$x^2 + \frac{1}{x^2} = 23$$
+        </div>
+        <div class="sol-step">
+          <div class="step-tag">2 වන කොටස – $x^2 - \frac{1}{x^2}$ සොයමු</div>
+          $(x - \frac{1}{x})^2 = x^2 - 2 + \frac{1}{x^2} = 23 - 2 = 21$ &nbsp;
+          $\Rightarrow x - \frac{1}{x} = \sqrt{21}$
+          $$(x^2 - \frac{1}{x^2}) = \left(x + \frac{1}{x}\right)\left(x - \frac{1}{x}\right) = 5\sqrt{21}$$
+        </div>
+        <div class="sol-final">$$x^2 + \frac{1}{x^2} = 23 \qquad x^2 - \frac{1}{x^2} = 5\sqrt{21}$$</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <strong>AURA Mathematics</strong> &nbsp;·&nbsp; Grade 10 O/L Sinhala Medium &nbsp;·&nbsp; ද්විපද ප්‍රකාශන
+  <br/>
+  <span style="font-size:.75rem; margin-top:6px; display:block; opacity:.5;">
+    © 2025 AURA Mathematics. සියලු හිමිකම් ඇවිරිණි.
+  </span>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════ -->
+<script>
+/**
+ * toggleSol(id, btn)
+ * Smoothly expands/collapses a solution panel and
+ * triggers MathJax typesetting when revealed.
+ */
+function toggleSol(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+
+  const isOpen = panel.classList.contains('expanded');
+
+  if (isOpen) {
+    // CLOSE
+    panel.classList.remove('expanded');
+    btn.classList.remove('open');
+    btn.innerHTML = '▸ &nbsp;විසඳුම බලන්න';
+  } else {
+    // OPEN
+    panel.classList.add('expanded');
+    btn.classList.add('open');
+    btn.innerHTML = '▾ &nbsp;විසඳුම සඟවන්න';
+
+    // Typeset MathJax inside the revealed panel
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([panel]).catch(function(err) {
+        console.warn('MathJax typeset error:', err);
+      });
+    }
+  }
+}
+</script>
+
+</body>
+</html>
